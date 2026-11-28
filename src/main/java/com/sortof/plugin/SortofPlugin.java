@@ -23,6 +23,7 @@ import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.game.ItemManager;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
@@ -65,6 +66,9 @@ public class SortofPlugin extends Plugin
 	@Inject
 	private Gson gson;
 
+	@Inject
+	private ItemManager itemManager;
+
 	private SortofPanel panel;
 	private NavigationButton navButton;
 	private boolean running;
@@ -79,7 +83,10 @@ public class SortofPlugin extends Plugin
 	@Override
 	protected void startUp()
 	{
-		panel = new SortofPanel(() -> clientThread.invoke(this::startSort), () -> clientThread.invoke(this::stopSort));
+		panel = new SortofPanel(itemManager,
+			() -> clientThread.invoke(this::previewOnly),
+			() -> clientThread.invoke(this::startSort),
+			() -> clientThread.invoke(this::stopSort));
 		navButton = NavigationButton.builder()
 			.tooltip("Sortof")
 			.icon(icon())
@@ -135,6 +142,20 @@ public class SortofPlugin extends Plugin
 		update(snap);
 	}
 
+	/** Compute and show the target layout without starting the guide. */
+	private void previewOnly()
+	{
+		BankReader.Snapshot snap = reader.read();
+		if (snap == null)
+		{
+			ui("Open your bank first.", 0, running, null);
+			return;
+		}
+		rebuildTarget(snap);
+		int steps = planner().estimateRemaining(snap.state, session.target);
+		ui("Preview: about " + steps + " drags to reach this layout. Press Sort to start.", 0, running, session.target);
+	}
+
 	private void stopSort()
 	{
 		running = false;
@@ -181,12 +202,20 @@ public class SortofPlugin extends Plugin
 		}
 	}
 
+	private TargetLayout shownPreview;
+
 	private void ui(String text, int pct, boolean isRunning, TargetLayout preview)
 	{
+		// Only rebuild the icon grid when the layout itself changed, not on every drag.
+		boolean refresh = preview != shownPreview;
+		shownPreview = preview;
 		SwingUtilities.invokeLater(() ->
 		{
 			panel.setStatus(text, pct, isRunning);
-			panel.setPreview(preview);
+			if (refresh)
+			{
+				panel.setPreview(preview);
+			}
 		});
 	}
 
