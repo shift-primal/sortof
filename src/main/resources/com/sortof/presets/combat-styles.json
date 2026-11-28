@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Combat styles",
+  "description": "PvM focused: a column-per-set tab for each style, then supplies, teleports, everything else.",
+  "main": {
+    "name": "Main",
+    "rules": [
+      { "category": ["COINS"], "sort": ["quantity"] },
+      { "category": ["TELEPORT"], "sort": ["name"] }
+    ]
+  },
+  "tabs": [
+    { "name": "Melee", "icon": "Abyssal whip", "flow": "columns",
+      "rules": [ { "category": ["GEAR_MELEE"], "sort": ["set", "tier", "slot"] } ] },
+    { "name": "Ranged", "icon": "Toxic blowpipe", "flow": "columns",
+      "rules": [ { "category": ["GEAR_RANGED"], "sort": ["set", "tier", "slot"] }, { "category": ["AMMO"], "sort": ["tier"] } ] },
+    { "name": "Magic", "icon": "Trident of the swamp", "flow": "columns",
+      "rules": [ { "category": ["GEAR_MAGIC"], "sort": ["set", "tier", "slot"] }, { "category": ["RUNE"], "sort": ["name"] } ] },
+    { "name": "Supplies", "icon": "Super combat potion(4)",
+      "rules": [ { "category": ["POTION"], "sort": ["name"] }, { "category": ["FOOD"], "sort": ["price"] } ] },
+    { "name": "Skilling", "icon": "Dragon pickaxe",
+      "rules": [ { "category": ["TOOL", "SKILLING_OUTFIT"], "sort": ["category", "name"] }, { "category": ["RESOURCE"], "sort": ["name"] } ] },
+    { "name": "Other", "icon": "Bones",
+      "rules": [ { "category": ["GEAR_UTILITY", "FLEX_CAPE", "PET", "COSMETIC", "CLUE", "CURRENCY", "QUEST"], "sort": ["category", "name"] },
+                 { "category": ["LOOT"], "sort": ["value"] }, { "category": ["JUNK"], "sort": ["name"] } ] }
+  ],
+  "fallbackTab": 6
+}

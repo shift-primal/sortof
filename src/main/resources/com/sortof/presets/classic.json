@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "name": "Classic",
+  "description": "Main: money, teleports, flex. Then combat (one column per set, best first), supplies, skilling, cosmetics, currencies & quest, loot, junk.",
+  "main": {
+    "name": "Main",
+    "rules": [
+      { "category": ["COINS"], "sort": ["quantity"] },
+      { "category": ["TELEPORT"], "sort": ["name"] },
+      { "category": ["FLEX_CAPE"], "sort": ["name"] },
+      { "category": ["PET"], "sort": ["name"] }
+    ]
+  },
+  "tabs": [
+    {
+      "name": "Combat",
+      "icon": "Abyssal whip",
+      "flow": "columns",
+      "rules": [
+        { "category": ["GEAR_MELEE", "GEAR_RANGED", "GEAR_MAGIC"], "sort": ["set", "tier", "style", "slot"] },
+        { "category": ["AMMO"], "sort": ["tier"] },
+        { "category": ["GEAR_UTILITY"], "sort": ["slot", "name"] }
+      ]
+    },
+    {
+      "name": "Supplies",
+      "icon": "Super combat potion(4)",
+      "rules": [
+        { "category": ["POTION"], "sort": ["name"] },
+        { "category": ["FOOD"], "sort": ["price"] },
+        { "category": ["RUNE"], "sort": ["name"] }
+      ]
+    },
+    {
+      "name": "Skilling",
+      "icon": "Dragon pickaxe",
+      "rules": [
+        { "category": ["TOOL"], "sort": ["name"] },
+        { "category": ["SKILLING_OUTFIT"], "sort": ["set", "slot"] },
+        { "category": ["RESOURCE"], "sort": ["name"] }
+      ]
+    },
+    {
+      "name": "Cosmetics",
+      "icon": "Rubber chicken",
+      "rules": [
+        { "category": ["COSMETIC"], "sort": ["name"] },
+        { "category": ["CLUE"], "sort": ["name"] }
+      ]
+    },
+    {
+      "name": "Currency & quest",
+      "icon": "Tokkul",
+      "rules": [
+        { "category": ["CURRENCY"], "sort": ["quantity"] },
+        { "category": ["QUEST"], "sort": ["name"] }
+      ]
+    },
+    {
+      "name": "Loot",
+      "icon": "Coins",
+      "rules": [
+        { "category": ["LOOT"], "sort": ["value"] }
+      ]
+    },
+    {
+      "name": "Misc",
+      "icon": "Bones",
+      "rules": [
+        { "category": ["JUNK"], "sort": ["name"] }
+      ]
+    }
+  ],
+  "fallbackTab": 7
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Skiller",
+  "description": "Skilling first: tools, outfits, resources by type, then supplies and everything else.",
+  "main": {
+    "name": "Main",
+    "rules": [
+      { "category": ["COINS"], "sort": ["quantity"] },
+      { "category": ["TELEPORT"], "sort": ["name"] },
+      { "category": ["TOOL"], "sort": ["name"] }
+    ]
+  },
+  "tabs": [
+    { "name": "Outfits", "icon": "Graceful hood",
+      "rules": [ { "category": ["SKILLING_OUTFIT", "GEAR_UTILITY", "FLEX_CAPE"], "sort": ["set", "slot", "name"] } ] },
+    { "name": "Ores & bars", "icon": "Runite ore",
+      "rules": [ { "category": ["RESOURCE"], "match": ["* ore", "Coal", "* bar", "Uncut *", "Sapphire", "Emerald", "Ruby", "Diamond", "Dragonstone", "Onyx", "Zenyte", "Molten glass", "*essence"], "sort": ["price"] } ] },
+    { "name": "Logs & planks", "icon": "Yew logs",
+      "rules": [ { "category": ["RESOURCE"], "match": ["*logs", "Logs", "* plank", "Plank", "* nails", "Unstrung *", "* (u)", "* stock", "* limbs", "Bow string", "Arrow shaft", "Feather"], "sort": ["price"] } ] },
+    { "name": "Herblore & farming", "icon": "Ranarr weed",
+      "rules": [ { "category": ["RESOURCE"], "match": ["Grimy *", "* seed", "* sapling", "* (unf)", "Vial*", "Eye of newt", "Snape grass", "Limpwurt root", "Red spiders' eggs", "White berries", "Wine of zamorak", "Potato cactus", "Mort myre fungus", "Crushed nest", "Unicorn horn*", "Dragon scale dust", "Amylase crystal", "Zulrah's scales", "Lava scale*", "Guam leaf", "Marrentill", "Tarromin", "Harralander", "Ranarr weed", "Toadflax", "Irit leaf", "Avantoe", "Kwuarm", "Huasca", "Snapdragon", "Cadantine", "Lantadyme", "Dwarf weed", "Torstol"], "sort": ["name"] } ] },
+    { "name": "Other resources", "icon": "Raw shark",
+      "rules": [ { "category": ["RESOURCE"], "sort": ["name"] } ] },
+    { "name": "Supplies", "icon": "Stamina potion(4)",
+      "rules": [ { "category": ["POTION"], "sort": ["name"] }, { "category": ["FOOD"], "sort": ["price"] }, { "category": ["RUNE"], "sort": ["name"] } ] },
+    { "name": "Everything else", "icon": "Bones",
+      "rules": [ { "category": ["GEAR_MELEE", "GEAR_RANGED", "GEAR_MAGIC", "AMMO"], "sort": ["set", "tier", "slot"] },
+                 { "category": ["PET", "COSMETIC", "CLUE", "CURRENCY", "QUEST"], "sort": ["category", "name"] },
+                 { "category": ["LOOT"], "sort": ["value"] }, { "category": ["JUNK"], "sort": ["name"] } ] }
+  ],
+  "fallbackTab": 7
+}

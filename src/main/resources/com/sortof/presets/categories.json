@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Categories",
+  "description": "One tab per item type: melee, ranged, magic, supplies, teleports, tools, resources, utility & quest, clues & cosmetics.",
+  "main": {
+    "name": "Main",
+    "rules": [
+      { "category": ["COINS"], "sort": ["quantity"] },
+      { "category": ["LOOT"], "sort": ["value"] },
+      { "category": ["JUNK"], "sort": ["name"] }
+    ]
+  },
+  "tabs": [
+    { "name": "Melee", "icon": "Abyssal whip",
+      "rules": [ { "category": ["GEAR_MELEE"], "sort": ["set", "tier", "slot"] } ] },
+    { "name": "Ranged", "icon": "Toxic blowpipe",
+      "rules": [ { "category": ["GEAR_RANGED"], "sort": ["set", "tier", "slot"] }, { "category": ["AMMO"], "sort": ["tier"] } ] },
+    { "name": "Magic", "icon": "Trident of the swamp",
+      "rules": [ { "category": ["GEAR_MAGIC"], "sort": ["set", "tier", "slot"] }, { "category": ["RUNE"], "sort": ["name"] } ] },
+    { "name": "Supplies", "icon": "Shark",
+      "rules": [ { "category": ["POTION"], "sort": ["name"] }, { "category": ["FOOD"], "sort": ["price"] } ] },
+    { "name": "Teleports", "icon": "Amulet of glory(6)",
+      "rules": [ { "category": ["TELEPORT"], "sort": ["name"] } ] },
+    { "name": "Tools", "icon": "Dragon pickaxe",
+      "rules": [ { "category": ["TOOL"], "sort": ["name"] }, { "category": ["SKILLING_OUTFIT"], "sort": ["set", "slot"] } ] },
+    { "name": "Resources", "icon": "Yew logs",
+      "rules": [ { "category": ["RESOURCE"], "sort": ["name"] } ] },
+    { "name": "Utility & quest", "icon": "Graceful hood",
+      "rules": [ { "category": ["GEAR_UTILITY"], "sort": ["slot"] }, { "category": ["FLEX_CAPE"], "sort": ["name"] },
+                 { "category": ["PET"], "sort": ["name"] }, { "category": ["CURRENCY"], "sort": ["quantity"] },
+                 { "category": ["QUEST"], "sort": ["name"] } ] },
+    { "name": "Clues & cosmetics", "icon": "Clue scroll (elite)",
+      "rules": [ { "category": ["CLUE"], "sort": ["name"] }, { "category": ["COSMETIC"], "sort": ["name"] } ] }
+  ],
+  "fallbackTab": 0
+}
