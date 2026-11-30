@@ -39,5 +39,5 @@ Categories: `COINS TELEPORT PET FLEX_CAPE GEAR_MELEE GEAR_RANGED GEAR_MAGIC AMMO
 
 ## Roadmap
 
-- In-client visual preview (ghost layout over the bank)
+- Ghost preview drawn directly over the bank (the side panel already shows an icon preview)
 - Web editor served by the plugin on localhost, with import/export string fallback
